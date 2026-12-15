@@ -1,7 +1,10 @@
+import PromptInput from '../components/PromptInput';
 import { useAppContext } from '../context/AppContext';
+import { homeTags } from '../assets/assets'
 
 const HomePage = () => {
-  const { user } = useAppContext();
+  const { user, projects, loadingProjects, loadProjects, generatingProject, handleGenerate,
+    handleDelete, logout } = useAppContext();
 
   return (
     <div className="h-screen overflow-y-scroll text-white font-sans 
@@ -17,11 +20,11 @@ const HomePage = () => {
         <div className="flex items-center gap-4 text-sm font-medium 
         text-zinc-300">
           <span>{user?.name}</span>
-          <button className="py-1.5 px-3 border border-white/20 text-white hover:bg-white/10
+          <button onClick={logout} className="py-1.5 px-3 border border-white/20 text-white hover:bg-white/10
           text-sm rounded-md cursor-pointer bg-transparent">
             Sign out
           </button>
-        </div> 
+        </div>
       </nav>
 
       {/* Hero Section */}
@@ -37,7 +40,7 @@ const HomePage = () => {
             font-medium tracking-wider">PROMO</span>
             <span>Create your first project for free</span>
           </div>
-          
+
           {/* Title */}
           <h1 className="text-center text-4xl md:text-6xl font-medium 
           mt-4 max-w-2xl text-white">
@@ -51,7 +54,29 @@ const HomePage = () => {
 
           {/* Prompt input with glassmorphic variant */}
           <div className="w-full mt-6">
-              
+            <PromptInput
+              onSubmit={handleGenerate}
+              loading={generatingProject}
+              placeholder='Create a portofolio website'
+              variant='glass'
+              autoFocus
+            />
+          </div>
+
+          {/* Scrolling Marquee tags */}
+          <div className="masked-marquee w-full mt-4 max-w-2xl overflow-hidden py-1">
+            <div className="animate-marquee gap-3">
+              {
+                homeTags.map((tag, i) => (
+                  <button key={i}
+                    onClick={() => handleGenerate(tag)}
+                    disabled={generatingProject}
+                    className="px-4 py-1.5 border rounded text-sm text-white
+                  bg-white/10 border-white/25 hover:bg-white/20 transition
+                   cursor-pointer shrink-0 font-medium"> {tag} </button>
+                ))
+              }
+            </div>
           </div>
 
         </div>
